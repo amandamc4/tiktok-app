@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TikTok OAuth Callback</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; }
+    .box { background: #f4f4f5; padding: 15px; border-radius: 8px; word-break: break-all; font-family: monospace; margin: 15px 0; }
+    button { padding: 10px 16px; font-size: 14px; cursor: pointer; background: #000; color: #fff; border: none; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2>TikTok Authorization Code</h2>
+  <p id="status">Reading authorization code from URL...</p>
+  <div id="code-box" class="box" style="display:none;"></div>
+  <button id="copy-btn" style="display:none;" onclick="copyCode()">Copy Code</button>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    const error = params.get('error');
+
+    if (code) {
+      document.getElementById('status').textContent = 'Success! Copy this code (valid for a few minutes, single-use):';
+      const box = document.getElementById('code-box');
+      box.textContent = code;
+      box.style.display = 'block';
+      document.getElementById('copy-btn').style.display = 'inline-block';
+    } else if (error) {
+      document.getElementById('status').textContent = 'Authorization failed: ' + (params.get('error_description') || error);
+    } else {
+      document.getElementById('status').textContent = 'No authorization code found in URL.';
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(document.getElementById('code-box').textContent);
+      document.getElementById('copy-btn').textContent = 'Copied!';
+    }
+  </script>
+</body>
+</html>
